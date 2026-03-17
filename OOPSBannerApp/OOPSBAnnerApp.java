@@ -1,56 +1,63 @@
 
-public class OOPSBanner {
-    
-    public static String[] getOPattern(){
-        return new String[]{"   ***   ",
-                            " **   ** ",
-                            "**     **",
-                            "**     **",
-                            "**     **",
-                            " **   ** ",
-                            "   ***   "
 
-        };
-    }
-    public static String[] getPPattern(){
-        return new String[] {" ******  ",
-                             " *    *  ",
-                             " ******  ",
-                             " *       ",
-                             " *       ",
-                             " *       ",
-                             " *       "
+    public class OOPSBannerApp {
 
-        };
-    }
-    public static String[] getSPattern(){
-        return new String[] {"   ***   ",
-                             " **      ",
-                             "  **     ",
-                             "    ***  ",
-                             "       **",
-                             " **    **",
-                             "   ***   "
+    // Static Inner Class to store character and pattern
+    static class CharacterPatternMap {
 
-        };
+        private char character;
+        private String[] pattern;
+
+        public CharacterPatternMap(char character, String[] pattern) {
+            this.character = character;
+            this.pattern = pattern;
+        }
+
+        public char getCharacter() {
+            return character;
+        }
+
+        public String[] getPattern() {
+            return pattern;
+        }
     }
-  
-    public static void main(String[] args){
-        String[] oPattern = getOPattern();
-        String[] pPattern = getPPattern();
-        String[] sPattern = getSPattern();
-        
-        for (int i = 0; i < oPattern.length;i++){
-            System.out.println(
-                oPattern[i]+" "+
-                oPattern[i]+" "+
-                pPattern[i]+" "+
-                sPattern[i]
-            );
+
+    public static void main(String[] args) {
+
+        CharacterPatternMap O = new CharacterPatternMap('O', new String[]{
+                " OOO ",
+                "O   O",
+                "O   O",
+                "O   O",
+                " OOO "
+        });
+
+        CharacterPatternMap P = new CharacterPatternMap('P', new String[]{
+                "PPPP ",
+                "P   P",
+                "PPPP ",
+                "P    ",
+                "P    "
+        });
+
+        CharacterPatternMap S = new CharacterPatternMap('S', new String[]{
+                " SSSS",
+                "S    ",
+                " SSS ",
+                "    S",
+                "SSSS "
+        });
+
+        CharacterPatternMap[] banner = {O, O, P, S};
+
+        for (int i = 0; i < 5; i++) {
+            StringBuilder line = new StringBuilder();
+
+            for (CharacterPatternMap cp : banner) {
+                line.append(cp.getPattern()[i]).append("  ");
+            }
+
+            System.out.println(line);
         }
     }
 }
-
-
-
-    
